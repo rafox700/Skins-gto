@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Skin Global Truck Online - Sistema Completo com Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Menu Hamburguer */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #4b5563;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .menu-toggle:hover {
+            background: #e5e7eb;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-buttons button, .nav-buttons .admin-nav-item {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-buttons button:hover, .nav-buttons .admin-nav-item button:hover {
+            background: #f3f4f6;
+            transform: translateY(-1px);
+        }
+
+        .nav-buttons button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-info:hover {
+            background: #f9fafb;
+            transform: translateY(-1px);
+        }
+
+        .user-avatar-small {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .code-group {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #374151;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background: #6b7280;
+        }
+
+        button.danger {
+            background: #ef4444;
+        }
+
+        button.success {
+            background: #10b981;
+        }
+
+        button.follow-btn {
+            background: #8b5cf6;
+            font-size: 12px;
+            padding: 4px 12px;
+        }
+
+        button.following {
+            background: #10b981;
+        }
+
+        .copy-btn {
+            background: #8b5cf6;
+            padding: 8px 16px;
+            font-size: 14px;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            background: none;
+            color: #6b7280;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .tab:hover {
+            background: #f3f4f6;
+        }
+
+        .tab.active {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            padding-left: 40px;
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        .skins-grid, .members-grid, .admins-profiles-grid, .users-grid, .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skin-card, .member-card, .admin-profile-card, .user-card, .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .skin-card:hover, .member-card:hover, .admin-profile-card:hover, .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .skin-image, .member-image, .admin-profile-image, .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+
+        .skin-title-overlay, .member-name-overlay, .news-title-overlay {
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .skin-info-footer, .member-info-footer, .news-info-footer {
+            padding: 12px;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .skin-author-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skin-author {
+            font-size: 13px;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .skin-author:hover {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+
+        .social-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .social-link-btn.tiktok { background: #000000; color: white; }
+        .social-link-btn.instagram { background: #e4405f; color: white; }
+        .social-link-btn.youtube { background: #ff0000; color: white; }
+        .social-link-btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+        .pending-badge-small {
+            background: #f59e0b;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            font-size: 11px;
+        }
+
+        .banned-badge {
+            background: #ef4444;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            font-size: 11px;
+        }
+
+        .verified-badge {
+            background: #3b82f6;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            font-size: 11px;
+        }
+
+        /* Chat */
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chat-container.minimized {
+            height: 50px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chat-header h4 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-message {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+        }
+
+        .chat-message.own {
+            align-self: flex-end;
+        }
+
+        .chat-message.other {
+            align-self: flex-start;
+        }
+
+        .message-sender {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .message-bubble {
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            font-size: 13px;
+        }
+
+        .chat-message.own .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #9ca3af;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .chat-input-area {
+            padding: 12px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            margin: 0;
+        }
+
+        .chat-input-area button {
+            padding: 8px 16px;
+            margin: 0;
+        }
+
+        .chat-online-count {
+            font-size: 11px;
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        /* Modais */
+        .codes-modal, .edit-modal, .followers-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .codes-modal-content, .edit-modal-content, .followers-modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            padding: 24px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-code-item {
+            background: #f9fafb;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 16px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .follower-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .template-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .template-info {
+            padding: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge.approved { background: #d1fae5; color: #065f46; }
+        .badge.pending { background: #fed7aa; color: #92400e; }
+        .badge.master { background: #fef3c7; color: #92400e; }
+        .badge.admin { background: #e0e7ff; color: #3730a3; }
+        .badge.new { background: #dbeafe; color: #1e40af; }
+        .badge.update { background: #fef3c7; color: #92400e; }
+        .badge.fix { background: #fee2e2; color: #991b1b; }
+        .badge.banned { background: #fee2e2; color: #dc2626; }
+        .badge.verified { background: #dbeafe; color: #1e40af; }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: #9ca3af;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #f9fafb;
+        }
+
+        .image-preview {
+            margin-top: 8px;
+            padding: 8px;
+            background: #f9fafb;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            max-height: 150px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .like-btn {
+            background: none;
+            color: #ef4444;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .like-btn:hover {
+            background: #fee2e2;
+            transform: none;
+        }
+
+        .like-count {
+            font-size: 12px;
+            color: #6b7280;
+            margin-left: 4px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .menu-toggle { display: block; }
+            .nav-buttons {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: auto;
+                background: white;
+                flex-direction: column;
+                width: 280px;
+                padding: 16px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+                z-index: 1000;
+                gap: 8px;
+            }
+            .nav-buttons.open { display: flex; }
+            .nav-buttons button, .nav-buttons .admin-nav-item { width: 100%; text-align: left; }
+            .skins-grid, .members-grid, .admins-profiles-grid, .users-grid, .news-grid { grid-template-columns: 1fr; }
+            .chat-container { width: calc(100% - 40px); right: 20px; left: 20px; height: 450px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚛 Skin Global Truck Online</h1>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="nav-buttons" id="navButtons">
+                <button id="skinsPageBtn" class="active">🎨 Skins</button>
+                <button id="enviarSkinPageBtn">📤 Enviar Skin</button>
+                <button id="templatesPageBtn">📋 Templates</button>
+                <button id="membrosPageBtn">👥 Membros</button>
+                <button id="adminsProfilesPageBtn">👑 ADMs</button>
+                <button id="novidadesPageBtn">📢 Novidades</button>
+                <div id="adminNavItem" style="display: none;">
+                    <button id="adminsPageBtn">⚙️ Gerenciar ADMs</button>
+                    <div id="masterOnlyItem" style="display: none;">
+                        <button id="usuariosPageBtn">🔐 Contas (Mestre)</button>
+                    </div>
+                </div>
+                <div id="adminSection"></div>
+            </div>
+            <div id="userInfoSection"></div>
+        </div>
+
+        <!-- Página de Skins -->
+        <div id="skinsPage">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchSkinInput" placeholder="Pesquisar skin...">
+            </div>
+            <div id="adminTabs" class="tabs" style="display: none;">
+                <div class="tab active" data-tab="all">📋 Todas</div>
+                <div class="tab" data-tab="approved">✅ Aprovadas</div>
+                <div class="tab" data-tab="pending">⏳ Pendentes <span id="pendingCount">(0)</span></div>
+            </div>
+            <div id="userTabs" class="tabs">
+                <div class="tab active" data-tab="all">📋 Skins Aprovadas</div>
+            </div>
+            <div id="skinsGrid" class="skins-grid"></div>
+        </div>
+
+        <!-- Página de Novidades -->
+        <div id="novidadesPage" style="display: none;">
+            <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="card-content">
+                    <h2>📢 Últimas Novidades</h2>
+                    <p>Fique por dentro das atualizações do Skin Global Truck Online!</p>
+                </div>
+            </div>
+            
+            <div id="addNewsForm" class="card" style="display: none;">
+                <div class="card-content">
+                    <h2>✨ Adicionar/Editar Novidade</h2>
+                    <div class="form-group"><input type="text" id="newsTitle" placeholder="Título da novidade"></div>
+                    <div class="form-group"><textarea id="newsDescription" rows="3" placeholder="Descrição detalhada..."></textarea></div>
+                    <div class="form-row">
+                        <select id="newsType">
+                            <option value="new">🆕 Nova Funcionalidade</option>
+                            <option value="update">🔄 Atualização</option>
+                            <option value="fix">🔧 Correção</option>
+                        </select>
+                        <input type="text" id="newsImage" placeholder="URL da imagem (opcional)">
+                    </div>
+                    <input type="hidden" id="editingNewsId" value="">
+                    <div class="admin-actions">
+                        <button id="addNewsBtn">📢 Publicar Novidade</button>
+                        <button id="cancelEditNewsBtn" class="secondary" style="display: none;">❌ Cancelar Edição</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="newsGrid" class="news-grid"></div>
+        </div>
+
+        <!-- Página de Membros -->
+        <div id="membrosPage" style="display: none;">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchMembroInput" placeholder="Pesquisar membro...">
+            </div>
+            <div id="membersGrid" class="members-grid"></div>
+        </div>
+
+        <!-- Página de Perfis dos ADMs -->
+        <div id="adminsProfilesPage" style="display: none;">
+            <h2 style="margin-bottom: 16px;">👑 Administradores</h2>
+            <div id="adminsProfilesGrid" class="admins-profiles-grid"></div>
+        </div>
+
+        <!-- Página de Gerenciamento de Usuários -->
+        <div id="usuariosPage" style="display: none;">
+            <div class="card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">
+                <div class="card-content">
+                    <h2>🔐 Área Restrita - ADM Mestre</h2>
+                    <p>⚠️ Aqui você pode ver todas as senhas dos usuários. Use com responsabilidade!</p>
+                </div>
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchUsuarioInput" placeholder="Pesquisar usuário...">
+            </div>
+            <div id="usersGrid" class="users-grid"></div>
+        </div>
+
+        <!-- Página de Gerenciamento ADMs -->
+        <div id="adminsPage" style="display: none;">
+            <div id="addAdminForm" class="card" style="display: none;">
+                <div class="card-content">
+                    <h2>👥 Adicionar ADM</h2>
+                    <input type="text" id="newAdminName" placeholder="Nome do ADM">
+                    <input type="password" id="newAdminPassword" placeholder="Senha">
+                    <div class="upload-area" id="adminAvatarUploadArea">📁 Avatar<input type="file" id="adminAvatarUpload" accept="image/*" style="display: none;"></div>
+                    <div id="adminAvatarPreview" class="image-preview" style="display: none;"></div>
+                    <textarea id="newAdminBio" rows="2" placeholder="Bio"></textarea>
+                    <button id="addAdminBtn">Adicionar ADM</button>
+                </div>
+            </div>
+            <div id="adminsGrid" class="admins-grid"></div>
+        </div>
+
+        <!-- Página de Enviar Skin -->
+        <div id="enviarSkinPage" style="display: none;">
+            <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="card-content">
+                    <h2 style="margin-bottom: 16px;">📤 Enviar Nova Skin</h2>
+                    <p style="margin-bottom: 16px; font-size: 14px;">Preencha os dados abaixo para enviar sua skin. Após aprovação, ela aparecerá para todos.</p>
+                    <div class="form-group"><label style="color: white;">Nome da Skin *</label><input type="text" id="skinName" placeholder="Ex: Scania Azul" style="background: rgba(255,255,255,0.9);"></div>
+                    <div class="form-row">
+                        <div class="code-group"><label>🎯 Código 1</label><input type="text" id="skinCode1" placeholder="Ex: SKN-001" style="background: white;"><select id="codeType1" style="margin-top: 8px;"><option value="Caminhão">🚛 Caminhão</option><option value="Carreta">🚛 Carreta</option><option value="Vidro">🪟 Vidro</option></select></div>
+                        <div class="code-group"><label>🎯 Código 2</label><input type="text" id="skinCode2" placeholder="Ex: SKN-002" style="background: white;"><select id="codeType2" style="margin-top: 8px;"><option value="Caminhão">🚛 Caminhão</option><option value="Carreta">🚛 Carreta</option><option value="Vidro">🪟 Vidro</option></select></div>
+                        <div class="code-group"><label>🎯 Código 3</label><input type="text" id="skinCode3" placeholder="Ex: SKN-003" style="background: white;"><select id="codeType3" style="margin-top: 8px;"><option value="Caminhão">🚛 Caminhão</option><option value="Carreta">🚛 Carreta</option><option value="Vidro">🪟 Vidro</option></select></div>
+                    </div>
+                    <div class="form-group"><label style="color: white;">📸 Foto da Skin *</label><div class="upload-area" id="skinUploadArea" style="background: rgba(255,255,255,0.9);">📁 Clique ou arraste uma imagem<input type="file" id="skinImageUpload" accept="image/*" style="display: none;"></div><div id="skinImagePreview" class="image-preview" style="display: none;"></div></div>
+                    <button id="submitSkinBtn" style="background: white; color: #667eea; font-weight: bold; width: 100%; margin-top: 8px;">📤 Enviar Skin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página de Templates -->
+        <div id="templatesPage" style="display: none;">
+            <div id="templateForm" class="card" style="display: none;">
+                <div class="card-content">
+                    <h2>🎨 Criar Novo Template</h2>
+                    <div class="form-group"><input type="text" id="templateName" placeholder="Nome"></div>
+                    <div class="form-group"><textarea id="templateDescription" rows="3" placeholder="Descrição"></textarea></div>
+                    <div class="form-group"><div class="upload-area" id="templateUploadArea">📁 Upload de imagem<input type="file" id="templateImageUpload" accept="image/*" style="display: none;"></div><div id="templateImagePreview" class="image-preview" style="display: none;"></div></div>
+                    <button id="submitTemplateBtn">Publicar</button>
+                </div>
+            </div>
+            <div id="templatesGrid" class="templates-grid"></div>
+        </div>
+    </div>
+
+    <!-- Chat Flutuante -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header" id="chatHeader">
+            <h4>💬 Chat Global <span class="chat-online-count" id="onlineCount">(0 online)</span></h4>
+            <button id="minimizeChatBtn" style="background: none; padding: 0; font-size: 20px;">−</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Digite sua mensagem..." maxlength="200">
+            <button id="sendChatBtn">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Modais -->
+    <div id="profileModal" class="codes-modal">
+        <div class="codes-modal-content">
+            <div id="profileModalContent"></div>
+            <button id="closeProfileModalBtn" class="copy-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="followersModal" class="followers-modal">
+        <div class="followers-modal-content">
+            <h3 id="followersModalTitle">Seguidores</h3>
+            <div id="followersList"></div>
+            <button id="closeFollowersModalBtn" class="copy-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="codesModal" class="codes-modal">
+        <div class="codes-modal-content">
+            <h3 id="modalSkinName">🔑 Códigos da Skin</h3>
+            <div id="modalCodesList"></div>
+            <div id="modalSocialInfo" class="modal-social-info"></div>
+            <button id="closeModalBtn" class="copy-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="banModal" class="edit-modal">
+        <div class="edit-modal-content">
+            <h3 style="margin-bottom: 16px;">⚠️ Banir Usuário</h3>
+            <p id="banUserName" style="margin-bottom: 16px;"></p>
+            <div class="form-group">
+                <label>Dias de banimento</label>
+                <select id="banDays">
+                    <option value="1">1 dia</option>
+                    <option value="3">3 dias</option>
+                    <option value="7">7 dias</option>
+                    <option value="15">15 dias</option>
+                    <option value="30">30 dias</option>
+                    <option value="90">90 dias</option>
+                    <option value="365">1 ano</option>
+                    <option value="0">Permanentemente</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Motivo (opcional)</label>
+                <input type="text" id="banReason" placeholder="Motivo do banimento">
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+                <button id="confirmBanBtn" class="danger">🔨 Confirmar Banimento</button>
+                <button id="closeBanModalBtn" class="secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editMemberProfileModal" class="edit-modal">
+        <div class="edit-modal-content">
+            <h3 style="margin-bottom: 16px;">✏️ Editar Perfil de <span id="editMemberName"></span></h3>
+            <div class="form-group">
+                <label>✅ Verificado</label>
+                <select id="editMemberVerified">
+                    <option value="false">Não</option>
+                    <option value="true">Sim</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Biografia</label>
+                <textarea id="editMemberBio" rows="3" placeholder="Biografia do usuário"></textarea>
+            </div>
+            <div class="form-group">
+                <label>🎵 TikTok</label>
+                <input type="text" id="editMemberTiktok" placeholder="@usuario">
+            </div>
+            <div class="form-group">
+                <label>📷 Instagram</label>
+                <input type="text" id="editMemberInstagram" placeholder="@usuario">
+            </div>
+            <div class="form-group">
+                <label>▶️ YouTube</label>
+                <input type="text" id="editMemberYoutube" placeholder="URL do canal">
+            </div>
+            <div class="form-group">
+                <label>📸 URL do Avatar</label>
+                <input type="text" id="editMemberAvatar" placeholder="URL da imagem de perfil">
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+                <button id="saveMemberProfileBtn">💾 Salvar Alterações</button>
+                <button id="closeMemberEditModalBtn" class="secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="edit-modal">
+        <div class="edit-modal-content">
+            <h3 style="margin-bottom: 16px;">🔐 Entrar na sua conta</h3>
+            <div class="form-group"><input type="text" id="loginUsername" placeholder="Nome de usuário"></div>
+            <div class="form-group"><input type="password" id="loginPassword" placeholder="Senha"></div>
+            <button id="doLoginBtn">Entrar</button>
+            <button id="goToRegisterBtn" class="secondary" style="margin-top: 8px;">Criar nova conta</button>
+            <button id="closeLoginModalBtn" class="secondary" style="margin-top: 8px;">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="registerModal" class="edit-modal">
+        <div class="edit-modal-content">
+            <h3 style="margin-bottom: 16px;">📝 Criar nova conta</h3>
+            <div class="form-group"><input type="text" id="regUsername" placeholder="Nome de usuário *"></div>
+            <div class="form-group"><input type="password" id="regPassword" placeholder="Senha *"></div>
+            <div class="form-group"><input type="text" id="regTiktok" placeholder="🎵 TikTok (opcional)"></div>
+            <div class="form-group"><input type="text" id="regInstagram" placeholder="📷 Instagram (opcional)"></div>
+            <div class="form-group"><input type="text" id="regYoutube" placeholder="▶️ YouTube (opcional)"></div>
+            <button id="doRegisterBtn">Criar conta</button>
+            <button id="backToLoginBtn" class="secondary" style="margin-top: 8px;">Voltar para login</button>
+            <button id="closeRegisterModalBtn" class="secondary" style="margin-top: 8px;">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="editUserProfileModal" class="edit-modal">
+        <div class="edit-modal-content">
+            <h3 style="margin-bottom: 16px;">✏️ Editar Meu Perfil</h3>
+            <div class="form-group"><label>Nome</label><input type="text" id="editUserName" placeholder="Seu nome"></div>
+            <div class="form-group"><label>📸 Foto de Perfil</label><div class="upload-area" id="editUserAvatarArea">📁 Clique ou arraste uma imagem<input type="file" id="editUserAvatar" accept="image/*" style="display: none;"></div><div id="editUserPreview" class="image-preview" style="display: none;"></div></div>
+            <div class="form-group"><label>Biografia</label><textarea id="editUserBio" rows="3" placeholder="Sua biografia"></textarea></div>
+            <div class="form-group"><label>🎵 TikTok</label><input type="text" id="editUserTiktok" placeholder="@usuario"></div>
+            <div class="form-group"><label>📷 Instagram</label><input type="text" id="editUserInstagram" placeholder="@usuario"></div>
+            <div class="form-group"><label>▶️ YouTube</label><input type="text" id="editUserYoutube" placeholder="URL do canal"></div>
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+                <button id="saveUserProfileBtn">💾 Salvar</button>
+                <button id="closeUserEditModalBtn" class="secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DADOS INICIAIS ==========
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let skins = JSON.parse(localStorage.getItem('skins')) || [];
+        let templates = JSON.parse(localStorage.getItem('templates')) || [];
+        let news = JSON.parse(localStorage.getItem('news')) || [];
+        let chatMessages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+        let currentUser = null;
+        let onlineUsers = new Set();
+        
+        // ADM Mestre padrão
+        if (users.length === 0) {
+            users.push({
+                id: 1,
+                username: "Carlos Silva",
+                password: btoa("Master@2024"),
+                isAdmin: true,
+                isMaster: true,
+                verified: true,
+                avatar: "https://randomuser.me/api/portraits/men/1.jpg",
+                bio: "Fundador e administrador master do Skin Global Truck Online.",
+                createdAt: new Date().toISOString(),
+                followers: [],
+                following: [],
+                banned: null,
+                social: { tiktok: "carlosmaster", instagram: "carlos.silva", youtube: "https://youtube.com/@carlos" }
+            });
+            users.push({
+                id: 2,
+                username: "João Silva",
+                password: btoa("Joao@123"),
+                isAdmin: true,
+                isMaster: false,
+                verified: false,
+                avatar: "https://randomuser.me/api/portraits/men/2.jpg",
+                bio: "Moderador de skins",
+                createdAt: new Date().toISOString(),
+                followers: [],
+                following: [],
+                banned: null,
+                social: { tiktok: "joaosilva", instagram: "joao.silva", youtube: "" }
+            });
+            users.push({
+                id: 3,
+                username: "Maria Santos",
+                password: btoa("Maria@456"),
+                isAdmin: false,
+                isMaster: false,
+                verified: false,
+                avatar: "https://randomuser.me/api/portraits/women/1.jpg",
+                bio: "Designer de skins e entusiasta de caminhões",
+                createdAt: new Date().toISOString(),
+                followers: [],
+                following: [],
+                banned: null,
+                social: { tiktok: "mariasantos", instagram: "maria.santos", youtube: "" }
+            });
+        }
+        
+        if (skins.length === 0) {
+            skins.push({ 
+                id: 1, name: "Scania Azul", 
+                codes: [{ code: "SCN-001", type: "Caminhão" }, { code: "SCN-002", type: "Carreta" }], 
+                imageUrl: "https://placehold.co/600x400/3b82f6/white?text=Scania+Azul", 
+                approved: true, createdAt: new Date().toISOString(), 
+                author: "Carlos Silva", 
+                social: { tiktok: "carlosmaster", instagram: "carlos.silva", youtube: "" },
+                likes: [],
+                likeCount: 0
+            });
+            skins.push({ 
+                id: 2, name: "Volvo Racing", 
+                codes: [{ code: "VOL-001", type: "Caminhão" }], 
+                imageUrl: "https://placehold.co/600x400/22c55e/white?text=Volvo+Racing", 
+                approved: true, createdAt: new Date().toISOString(), 
+                author: "João Silva", 
+                social: { tiktok: "joaosilva", instagram: "joao.silva", youtube: "" },
+                likes: [],
+                likeCount: 0
+            });
+        }
+        
+        if (news.length === 0) {
+            news = [
+                { id: 1, title: "🎉 Bem-vindo ao Skin Global Truck Online!", description: "Sistema de skins com chat em tempo real!", type: "new", imageUrl: "https://placehold.co/600x400/667eea/white?text=Bem-vindo", date: new Date().toISOString() },
+                { id: 2, title: "💬 Chat em Tempo Real", description: "Agora você pode conversar com outros membros!", type: "new", imageUrl: "https://placehold.co/600x400/8b5cf6/white?text=Chat", date: new Date(Date.now() - 86400000).toISOString() },
+                { id: 3, title: "❤️ Curtidas nas Skins", description: "Mostre seu apoio curtindo as skins favoritas!", type: "update", imageUrl: "https://placehold.co/600x400/10b981/white?text=Curtidas", date: new Date(Date.now() - 172800000).toISOString() }
+            ];
+        }
+        
+        function saveData() {
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('skins', JSON.stringify(skins));
+            localStorage.setItem('templates', JSON.stringify(templates));
+            localStorage.setItem('news', JSON.stringify(news));
+            localStorage.setItem('chatMessages', JSON.stringify(chatMessages));
+        }
+        
+        // ========== FUNÇÕES AUXILIARES ==========
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            showToast(`✅ Código "${text}" copiado!`);
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            if (diff === 0) return 'Hoje';
+            if (diff === 1) return 'Ontem';
+            if (diff < 7) return `${diff} dias atrás`;
+            return date.toLocaleDateString('pt-BR');
+        }
+        
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function imageToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+            });
+        }
+        
+        function getSocialUrl(platform, username) {
+            if (!username) return '#';
+            const cleanUsername = username.replace('@', '');
+            switch(platform) {
+                case 'tiktok': return `https://tiktok.com/@${cleanUsername}`;
+                case 'instagram': return `https://instagram.com/${cleanUsername}`;
+                case 'youtube': return username;
+                default: return '#';
+            }
+        }
+        
+        function isUserBanned(user) {
+            if (!user.banned) return false;
+            if (user.banned.permanent) return true;
+            if (new Date(user.banned.until) > new Date()) return true;
+            return false;
+        }
+        
+        function getBanStatusText(user) {
+            if (!user.banned) return null;
+            if (user.banned.permanent) return `🚫 Banido permanentemente`;
+            const until = new Date(user.banned.until);
+            if (until > new Date()) {
+                const daysLeft = Math.ceil((until - new Date()) / (1000 * 60 * 60 * 24));
+                return `🚫 Banido por mais ${daysLeft} dias`;
+            }
+            return null;
+        }
+        
+        // ========== FUNÇÕES DE CURTIR SKIN ==========
+        function likeSkin(skinId) {
+            if (!currentUser) {
+                showToast('🔒 Faça login para curtir skins!');
+                openLoginModal();
+                return false;
+            }
+            if (isUserBanned(currentUser)) {
+                showToast('❌ Você está banido! Não pode curtir skins.');
+                return false;
+            }
+            
+            const skinIndex = skins.findIndex(s => s.id === skinId);
+            if (skinIndex === -1) return false;
+            
+            if (!skins[skinIndex].likes) skins[skinIndex].likes = [];
+            if (!skins[skinIndex].likeCount) skins[skinIndex].likeCount = 0;
+            
+            if (skins[skinIndex].likes.includes(currentUser.username)) {
+                skins[skinIndex].likes = skins[skinIndex].likes.filter(u => u !== currentUser.username);
+                skins[skinIndex].likeCount--;
+                showToast(`💔 Você removeu sua curtida de "${skins[skinIndex].name}"`);
+            } else {
+                skins[skinIndex].likes.push(currentUser.username);
+                skins[skinIndex].likeCount++;
+                showToast(`❤️ Você curtiu "${skins[skinIndex].name}"!`);
+            }
+            
+            saveData();
+            renderSkins();
+            return true;
+        }
+        
+        // ========== FUNÇÕES DE SEGUIR ==========
+        function followUser(targetUsername) {
+            if (!currentUser) {
+                showToast('🔒 Faça login para seguir usuários!');
+                openLoginModal();
+                return;
+            }
+            if (isUserBanned(currentUser)) {
+                showToast('❌ Você está banido! Não pode seguir usuários.');
+                return;
+            }
+            if (currentUser.username === targetUsername) {
+                showToast('❌ Você não pode seguir a si mesmo!');
+                return;
+            }
+            
+            const targetUser = users.find(u => u.username === targetUsername);
+            if (!targetUser) return;
+            if (isUserBanned(targetUser)) {
+                showToast('❌ Este usuário está banido!');
+                return;
+            }
+            
+            if (targetUser.followers.includes(currentUser.username)) {
+                targetUser.followers = targetUser.followers.filter(f => f !== currentUser.username);
+                currentUser.following = currentUser.following.filter(f => f !== targetUsername);
+                showToast(`👋 Você deixou de seguir ${targetUsername}`);
+            } else {
+                targetUser.followers.push(currentUser.username);
+                currentUser.following.push(targetUsername);
+                showToast(`✅ Agora você segue ${targetUsername}`);
+            }
+            
+            saveData();
+            updateUI();
+            renderMembers();
+            renderAdminsProfiles();
+            renderSkins();
+            renderUsersManagement();
+        }
+        
+        function isFollowing(username) {
+            if (!currentUser) return false;
+            return currentUser.following.includes(username);
+        }
+        
+        // ========== FUNÇÕES DO CHAT ==========
+        function addChatMessage(message, username, isSystem = false) {
+            if (!message.trim()) return;
+            
+            const chatMsg = {
+                id: Date.now(),
+                message: message.trim(),
+                username: username,
+                timestamp: new Date().toISOString(),
+                isSystem: isSystem
+            };
+            
+            chatMessages.push(chatMsg);
+            if (chatMessages.length > 200) chatMessages.shift();
+            saveData();
+            renderChatMessages();
+        }
+        
+        function renderChatMessages() {
+            const container = document.getElementById('chatMessages');
+            if (!container) return;
+            
+            container.innerHTML = chatMessages.map(msg => {
+                const isOwn = currentUser && msg.username === currentUser.username && !msg.isSystem;
+                const user = users.find(u => u.username === msg.username);
+                const isBanned = user && isUserBanned(user);
+                
+                if (msg.isSystem) {
+                    return `
+                        <div style="text-align: center; font-size: 11px; color: #9ca3af; margin: 4px 0;">
+                            ${escapeHtml(msg.message)}
+                        </div>
+                    `;
+                }
+                
+                return `
+                    <div class="chat-message ${isOwn ? 'own' : 'other'}">
+                        <div class="message-sender" style="cursor: pointer;" onclick="openProfileModal('${escapeHtml(msg.username)}')">
+                            ${escapeHtml(msg.username)} ${isBanned ? '🚫' : ''}
+                        </div>
+                        <div class="message-bubble">
+                            ${escapeHtml(msg.message)}
+                        </div>
+                        <div class="message-time">${formatTime(msg.timestamp)}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function sendChatMessage() {
+            if (!currentUser) {
+                showToast('🔒 Faça login para enviar mensagens!');
+                openLoginModal();
+                return;
+            }
+            if (isUserBanned(currentUser)) {
+                showToast('❌ Você está banido! Não pode enviar mensagens.');
+                return;
+            }
+            
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            addChatMessage(message, currentUser.username);
+            input.value = '';
+        }
+        
+        // Atualizar contador online
+        function updateOnlineCount() {
+            const count = onlineUsers.size;
+            const onlineCountSpan = document.getElementById('onlineCount');
+            if (onlineCountSpan) onlineCountSpan.textContent = `(${count} online)`;
+        }
+        
+        function addOnlineUser(username) {
+            if (!onlineUsers.has(username)) {
+                onlineUsers.add(username);
+                updateOnlineCount();
+                if (currentUser && username !== currentUser.username) {
+                    addChatMessage(`${username} entrou no chat`, 'Sistema', true);
+                }
+            }
+        }
+        
+        function removeOnlineUser(username) {
+            if (onlineUsers.has(username)) {
+                onlineUsers.delete(username);
+                updateOnlineCount();
+                if (currentUser && username !== currentUser.username) {
+                    addChatMessage(`${username} saiu do chat`, 'Sistema', true);
+                }
+            }
+        }
+        
+        // ========== FUNÇÕES DE BANIMENTO ==========
+        function openBanModal(username) {
+            if (!currentUser?.isAdmin) {
+                showToast('❌ Apenas administradores podem banir usuários!');
+                return;
+            }
+            const user = users.find(u => u.username === username);
+            if (!user) return;
+            if (user.isMaster) {
+                showToast('❌ Você não pode banir o ADM Mestre!');
+                return;
+            }
+            document.getElementById('banUserName').innerHTML = `Banir usuário: <strong>${escapeHtml(username)}</strong>`;
+            document.getElementById('banDays').value = '7';
+            document.getElementById('banReason').value = '';
+            document.getElementById('banModal').style.display = 'flex';
+            window.banTargetUsername = username;
+        }
+        
+        function confirmBan() {
+            if (!currentUser?.isAdmin) return;
+            const username = window.banTargetUsername;
+            const user = users.find(u => u.username === username);
+            if (!user) return;
+            
+            const days = parseInt(document.getElementById('banDays').value);
+            const reason = document.getElementById('banReason').value;
+            
+            if (days === 0) {
+                user.banned = { permanent: true, reason: reason, date: new Date().toISOString() };
+                showToast(`🔨 ${username} foi banido permanentemente!`);
+            } else {
+                const until = new Date();
+                until.setDate(until.getDate() + days);
+                user.banned = { permanent: false, until: until.toISOString(), reason: reason, date: new Date().toISOString() };
+                showToast(`🔨 ${username} foi banido por ${days} dias!`);
+            }
+            
+            saveData();
+            document.getElementById('banModal').style.display = 'none';
+            renderMembers();
+            renderAdminsProfiles();
+            renderSkins();
+            renderUsersManagement();
+            renderChatMessages();
+        }
+        
+        function unbanUser(username) {
+            if (!currentUser?.isAdmin) return;
+            const user = users.find(u => u.username === username);
+            if (!user) return;
+            if (confirm(`Desbanir ${username}?`)) {
+                user.banned = null;
+                saveData();
+                renderMembers();
+                renderAdminsProfiles();
+                renderSkins();
+                renderUsersManagement();
+                renderChatMessages();
+                showToast(`✅ ${username} foi desbanido!`);
+            }
+        }
+        
+        // ========== MODAIS DE PERFIL ==========
+        function openProfileModal(username) {
+            const user = users.find(u => u.username === username);
+            if (!user) return;
+            if (isUserBanned(user)) {
+                showToast('❌ Este usuário está banido!');
+                return;
+            }
+            
+            const userSkins = skins.filter(s => s.author === username && s.approved);
+            const isFollowingUser = isFollowing(username);
+            const banStatus = getBanStatusText(user);
+            const isAdmin = currentUser?.isAdmin;
+            
+            const modalContent = document.getElementById('profileModalContent');
+            modalContent.innerHTML = `
+                <div style="text-align: center;">
+                    <img src="${user.avatar || 'https://randomuser.me/api/portraits/lego/1.jpg'}" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 16px;">
+                    <h2>${escapeHtml(user.username)} ${user.verified ? '<span class="verified-badge">✅ Verificado</span>' : ''} ${banStatus ? `<span class="badge banned">${banStatus}</span>` : ''}</h2>
+                    ${user.isAdmin ? `<span class="badge ${user.isMaster ? 'master' : 'admin'}">${user.isMaster ? '👑 ADM Mestre' : '👤 ADM'}</span>` : '<span class="badge approved">👤 Membro</span>'}
+                    <p style="color: #6b7280; margin: 8px 0;">${escapeHtml(user.bio || 'Sem biografia')}</p>
+                    <div class="profile-stats">
+                        <div class="stat-item" onclick="showFollowersList('${username}', 'followers')">
+                            <div class="stat-number">${user.followers.length}</div>
+                            <div class="stat-label">Seguidores</div>
+                        </div>
+                        <div class="stat-item" onclick="showFollowersList('${username}', 'following')">
+                            <div class="stat-number">${user.following.length}</div>
+                            <div class="stat-label">Seguindo</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${userSkins.length}</div>
+                            <div class="stat-label">Skins</div>
+                        </div>
+                    </div>
+                    ${currentUser && currentUser.username !== username && !isUserBanned(currentUser) && !isUserBanned(user) ? `
+                        <button class="${isFollowingUser ? 'following' : 'follow-btn'}" onclick="followUser('${username}'); setTimeout(() => openProfileModal('${username}'), 100);" style="margin-bottom: 16px;">
+                            ${isFollowingUser ? '✓ Seguindo' : '+ Seguir'}
+                        </button>
+                    ` : ''}
+                    ${currentUser && currentUser.username === username ? `
+                        <button class="edit-profile-btn" onclick="openEditUserProfile()" style="margin-bottom: 16px; background: #8b5cf6;">✏️ Editar Meu Perfil</button>
+                    ` : ''}
+                    ${isAdmin && currentUser.username !== username && !user.isMaster ? `
+                        <button class="warning" onclick="openEditMemberProfile('${username}')" style="margin-bottom: 16px; background: #f59e0b;">✏️ Editar Perfil (ADM)</button>
+                    ` : ''}
+                    ${isAdmin && !user.isMaster ? `
+                        <button class="danger" onclick="openBanModal('${username}')" style="margin-bottom: 16px; background: #ef4444;">🔨 Banir Usuário</button>
+                    ` : ''}
+                    ${isAdmin && user.banned ? `
+                        <button class="success" onclick="unbanUser('${username}')" style="margin-bottom: 16px;">🔓 Desbanir</button>
+                    ` : ''}
+                    <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+                        ${user.social?.tiktok ? `<a href="${getSocialUrl('tiktok', user.social.tiktok)}" target="_blank" class="social-link-btn tiktok">🎵 TikTok</a>` : ''}
+                        ${user.social?.instagram ? `<a href="${getSocialUrl('instagram', user.social.instagram)}" target="_blank" class="social-link-btn instagram">📷 Instagram</a>` : ''}
+                        ${user.social?.youtube ? `<a href="${getSocialUrl('youtube', user.social.youtube)}" target="_blank" class="social-link-btn youtube">▶️ YouTube</a>` : ''}
+                    </div>
+                    <h3>📦 Skins de ${escapeHtml(user.username)}</h3>
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        ${userSkins.length === 0 ? '<p style="text-align: center; color: #9ca3af;">Nenhuma skin publicada</p>' : 
+                            userSkins.map(skin => `
+                                <div class="modal-code-item" style="cursor: pointer;" onclick="document.getElementById('profileModal').style.display='none'; openCodesModal(${skin.id})">
+                                    <strong>${escapeHtml(skin.name)}</strong>
+                                    <div style="font-size: 11px; color: #6b7280;">${skin.codes.length} códigos | ❤️ ${skin.likeCount || 0}</div>
+                                </div>
+                            `).join('')
+                        }
+                    </div>
+                </div>
+            `;
+            document.getElementById('profileModal').style.display = 'flex';
+        }
+        
+        function showFollowersList(username, type) {
+            const user = users.find(u => u.username === username);
+            if (!user) return;
+            
+            const list = type === 'followers' ? user.followers : user.following;
+            const title = type === 'followers' ? `Seguidores de ${username}` : `${username} está seguindo`;
+            
+            document.getElementById('followersModalTitle').innerHTML = title;
+            const followersList = document.getElementById('followersList');
+            
+            if (list.length === 0) {
+                followersList.innerHTML = '<div class="empty-state">Ninguém ainda</div>';
+            } else {
+                followersList.innerHTML = list.map(follower => {
+                    const followerUser = users.find(u => u.username === follower);
+                    const isBanned = followerUser && isUserBanned(followerUser);
+                    return `
+                        <div class="follower-item">
+                            <span style="cursor: pointer; color: #3b82f6;" onclick="openProfileModal('${follower}'); document.getElementById('followersModal').style.display='none'">${escapeHtml(follower)} ${isBanned ? '🚫' : ''}</span>
+                            ${currentUser && currentUser.username !== follower && !isUserBanned(currentUser) && !isBanned ? `
+                                <button class="${isFollowing(follower) ? 'following' : 'follow-btn'}" style="font-size: 11px; padding: 4px 12px;" onclick="followUser('${follower}'); setTimeout(() => showFollowersList('${username}', '${type}'), 100);">
+                                    ${isFollowing(follower) ? '✓ Seguindo' : '+ Seguir'}
+                                </button>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('followersModal').style.display = 'flex';
+        }
+        
+        function openCodesModal(skinId) {
+            const skin = skins.find(s => s.id === skinId);
+            if (!skin) return;
+            
+            document.getElementById('modalSkinName').innerHTML = `🔑 ${escapeHtml(skin.name)} - Códigos`;
+            const list = document.getElementById('modalCodesList');
+            list.innerHTML = skin.codes.map(c => `
+                <div class="modal-code-item">
+                    <div class="modal-code-type">📌 Tipo: ${escapeHtml(c.type || 'Caminhão')}</div>
+                    <div class="modal-code-value">${escapeHtml(c.code)}</div>
+                    <button class="copy-btn" onclick="copyToClipboard('${escapeHtml(c.code)}');" style="margin-top: 8px;">📋 Copiar Código</button>
+                </div>
+            `).join('');
+            
+            const socialInfo = document.getElementById('modalSocialInfo');
+            let socialHtml = `<div style="margin-bottom: 12px;"><strong>👤 Criador:</strong> <span style="cursor: pointer; color: #3b82f6;" onclick="document.getElementById('codesModal').style.display='none'; openProfileModal('${escapeHtml(skin.author)}')">${escapeHtml(skin.author || 'Anônimo')}</span></div>`;
+            socialHtml += `<div><strong>📱 Redes Sociais:</strong></div>`;
+            socialHtml += `<div class="modal-social-buttons">`;
+            if (skin.social?.tiktok) socialHtml += `<a href="${getSocialUrl('tiktok', skin.social.tiktok)}" target="_blank" class="social-link-btn tiktok">🎵 TikTok</a>`;
+            if (skin.social?.instagram) socialHtml += `<a href="${getSocialUrl('instagram', skin.social.instagram)}" target="_blank" class="social-link-btn instagram">📷 Instagram</a>`;
+            if (skin.social?.youtube) socialHtml += `<a href="${getSocialUrl('youtube', skin.social.youtube)}" target="_blank" class="social-link-btn youtube">▶️ YouTube</a>`;
+            socialHtml += `</div>`;
+            socialInfo.innerHTML = socialHtml;
+            
+            document.getElementById('codesModal').style.display = 'flex';
+        }
+        
+        // ========== RENDERIZAÇÕES ==========
+        function renderSkins() {
+            let filtered = skins.filter(skin => {
+                const author = users.find(u => u.username === skin.author);
+                return !author || !isUserBanned(author);
+            });
+            
+            const searchTerm = document.getElementById('searchSkinInput')?.value || '';
+            if (searchTerm) {
+                filtered = filtered.filter(s => s.name.toLowerCase().includes(searchTerm.toLowerCase()));
+            }
+            
+            if (!currentUser?.isAdmin) {
+                filtered = filtered.filter(s => s.approved);
+            } else {
+                const activeTab = document.querySelector('#adminTabs .tab.active')?.dataset.tab;
+                if (activeTab === 'approved') filtered = filtered.filter(s => s.approved);
+                if (activeTab === 'pending') filtered = filtered.filter(s => !s.approved);
+            }
+            
+            const grid = document.getElementById('skinsGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state">✨ Nenhuma skin encontrada</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(skin => {
+                const userLiked = currentUser && skin.likes && skin.likes.includes(currentUser.username);
+                return `
+                    <div class="skin-card">
+                        <img class="skin-image" src="${skin.imageUrl}" onerror="this.src='https://placehold.co/600x400/cccccc/white?text=Sem+Imagem'" onclick="openCodesModal(${skin.id})">
+                        <div class="skin-title-overlay">
+                            ${escapeHtml(skin.name)}
+                            ${!skin.approved && currentUser?.isAdmin ? '<span class="pending-badge-small">⏳ Pendente</span>' : ''}
+                        </div>
+                        <div class="skin-info-footer">
+                            <div class="skin-author-info">
+                                <div class="skin-author" onclick="event.stopPropagation(); openProfileModal('${escapeHtml(skin.author)}')">
+                                    👤 ${escapeHtml(skin.author || 'Anônimo')}
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <button class="like-btn" onclick="event.stopPropagation(); likeSkin(${skin.id})" style="background: ${userLiked ? '#ef4444' : 'none'}; color: ${userLiked ? 'white' : '#ef4444'};">
+                                        ❤️ ${skin.likeCount || 0}
+                                    </button>
+                                    ${currentUser && currentUser.username !== skin.author && !isUserBanned(currentUser) ? `
+                                        <button class="${isFollowing(skin.author) ? 'following' : 'follow-btn'}" style="font-size: 11px; padding: 4px 12px;" onclick="event.stopPropagation(); followUser('${escapeHtml(skin.author)}')">
+                                            ${isFollowing(skin.author) ? '✓ Seguindo' : '+ Seguir'}
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div class="skin-social">
+                                ${skin.social?.tiktok ? `<a href="${getSocialUrl('tiktok', skin.social.tiktok)}" target="_blank" class="social-link-btn tiktok">🎵 TikTok</a>` : ''}
+                                ${skin.social?.instagram ? `<a href="${getSocialUrl('instagram', skin.social.instagram)}" target="_blank" class="social-link-btn instagram">📷 Instagram</a>` : ''}
+                                ${skin.social?.youtube ? `<a href="${getSocialUrl('youtube', skin.social.youtube)}" target="_blank" class="social-link-btn youtube">▶️ YouTube</a>` : ''}
+                            </div>
+                        </div>
+                        ${currentUser?.isAdmin && !skin.approved ? `
+                            <div style="padding: 12px; display: flex; gap: 8px; background: #f9fafb; border-top: 1px solid #e5e7eb;">
+                                <button class="success" onclick="event.stopPropagation(); approveSkin(${skin.id})" style="flex: 1;">✓ Aprovar</button>
+                                <button class="danger" onclick="event.stopPropagation(); deleteSkin(${skin.id})" style="flex: 1;">🗑️ Excluir</button>
+                            </div>
+                        ` : ''}
+                        ${currentUser?.isAdmin && skin.approved ? `
+                            <div style="padding: 12px; display: flex; gap: 8px; background: #f9fafb; border-top: 1px solid #e5e7eb;">
+                                <button class="danger" onclick="event.stopPropagation(); deleteSkin(${skin.id})" style="flex: 1;">🗑️ Excluir</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            if (currentUser?.isAdmin) {
+                const pendingCount = document.getElementById('pendingCount');
+                if (pendingCount) pendingCount.textContent = `(${skins.filter(s => !s.approved).length})`;
+            }
+        }
+        
+        function renderMembers() {
+            let filtered = users.filter(u => !u.isAdmin);
+            const searchTerm = document.getElementById('searchMembroInput')?.value || '';
+            if (searchTerm) {
+                filtered = filtered.filter(m => m.username.toLowerCase().includes(searchTerm.toLowerCase()));
+            }
+            
+            const grid = document.getElementById('membersGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state">👥 Nenhum membro encontrado</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(member => {
+                const isBanned = isUserBanned(member);
+                return `
+                    <div class="member-card" onclick="openProfileModal('${escapeHtml(member.username)}')">
+                        <img class="member-image" src="${member.avatar || 'https://randomuser.me/api/portraits/lego/1.jpg'}" onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg'">
+                        <div class="member-name-overlay">
+                            ${escapeHtml(member.username)} ${member.verified ? '✅' : ''} ${isBanned ? '🚫' : ''}
+                        </div>
+                        <div class="member-info-footer">
+                            <div class="skin-author-info">
+                                <div>👥 ${member.followers.length} seguidores</div>
+                                <div>📦 ${skins.filter(s => s.author === member.username && s.approved).length} skins</div>
+                            </div>
+                            ${currentUser && currentUser.username !== member.username && !isUserBanned(currentUser) && !isBanned ? `
+                                <button class="${isFollowing(member.username) ? 'following' : 'follow-btn'}" onclick="event.stopPropagation(); followUser('${member.username}')">
+                                    ${isFollowing(member.username) ? '✓ Seguindo' : '+ Seguir'}
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function renderAdminsProfiles() {
+            const adminsList = users.filter(u => u.isAdmin && !isUserBanned(u));
+            const grid = document.getElementById('adminsProfilesGrid');
+            if (adminsList.length === 0) {
+                grid.innerHTML = '<div class="empty-state">👑 Nenhum administrador</div>';
+                return;
+            }
+            
+            grid.innerHTML = adminsList.map(admin => `
+                <div class="admin-profile-card" onclick="openProfileModal('${escapeHtml(admin.username)}')">
+                    <img class="admin-profile-image" src="${admin.avatar || 'https://randomuser.me/api/portraits/lego/1.jpg'}" onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg'">
+                    <div class="member-name-overlay">
+                        ${escapeHtml(admin.username)} ${admin.isMaster ? '👑' : '👤'} ${admin.verified ? '✅' : ''}
+                    </div>
+                    <div class="member-info-footer">
+                        <div class="skin-author-info">
+                            <div>👥 ${admin.followers.length} seguidores</div>
+                            <div>📦 ${skins.filter(s => s.author === admin.username && s.approved).length} skins</div>
+                        </div>
+                        ${currentUser && currentUser.username !== admin.username && !isUserBanned(currentUser) ? `
+                            <button class="${isFollowing(admin.username) ? 'following' : 'follow-btn'}" onclick="event.stopPropagation(); followUser('${admin.username}')">
+                                ${isFollowing(admin.username) ? '✓ Seguindo' : '+ Seguir'}
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderUsersManagement() {
+            if (!currentUser?.isMaster) return;
+            
+            let filtered = users;
+            const searchTerm = document.getElementById('searchUsuarioInput')?.value || '';
+            if (searchTerm) {
+                filtered = filtered.filter(u => u.username.toLowerCase().includes(searchTerm.toLowerCase()));
+            }
+            
+            const grid = document.getElementById('usersGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state">📋 Nenhum usuário encontrado</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(user => {
+                const isBanned = isUserBanned(user);
+                return `
+                    <div class="user-card">
+                        <div style="padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <h3>${escapeHtml(user.username)} ${isBanned ? '🚫' : ''}</h3>
+                                <span class="badge ${user.isAdmin ? (user.isMaster ? 'master' : 'admin') : 'approved'}">
+                                    ${user.isAdmin ? (user.isMaster ? '👑 Mestre' : '👤 ADM') : '👤 Membro'}
+                                </span>
+                            </div>
+                            <p><strong>🔐 Senha:</strong> <span style="cursor: pointer;" onclick="alert('Senha: ${atob(user.password)}')">🔒 Clique para revelar</span></p>
+                            <p><strong>📅 Criado em:</strong> ${new Date(user.createdAt).toLocaleDateString('pt-BR')}</p>
+                            <p><strong>👥 Seguidores:</strong> ${user.followers.length}</p>
+                            <p><strong>📦 Skins:</strong> ${skins.filter(s => s.author === user.username).length}</p>
+                            <div class="admin-actions">
+                                ${!user.isAdmin && currentUser.isMaster ? `
+                                    <button class="success" onclick="makeAdmin('${user.username}')" style="flex: 1;">👑 Tornar ADM</button>
+                                ` : ''}
+                                ${user.isAdmin && !user.isMaster && currentUser.isMaster ? `
+                                    <button class="danger" onclick="removeAdmin('${user.username}')" style="flex: 1;">🗑️ Remover ADM</button>
+                                ` : ''}
+                                <button class="danger" onclick="deleteUser('${user.username}')" style="flex: 1;">⚠️ Excluir Conta</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function renderAdminsManagement() {
+            const adminsList = users.filter(u => u.isAdmin);
+            const grid = document.getElementById('adminsGrid');
+            if (!grid) return;
+            grid.innerHTML = adminsList.map(admin => `
+                <div class="admin-card" style="padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 12px;">
+                    <h3>${escapeHtml(admin.username)} <span class="badge ${admin.isMaster ? 'master' : 'admin'}">${admin.isMaster ? '👑 Mestre' : '👤 ADM'}</span></h3>
+                    <p>👥 ${admin.followers.length} seguidores</p>
+                    ${currentUser?.isMaster && !admin.isMaster ? `<button class="danger" onclick="removeAdmin('${admin.username}')" style="margin-top: 8px;">Remover ADM</button>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        function renderNews() {
+            const grid = document.getElementById('newsGrid');
+            if (news.length === 0) {
+                grid.innerHTML = '<div class="empty-state">📭 Nenhuma novidade por enquanto</div>';
+                return;
+            }
+            
+            const getTypeClass = (type) => {
+                if (type === 'new') return 'new';
+                if (type === 'update') return 'update';
+                return 'fix';
+            };
+            
+            const getTypeIcon = (type) => {
+                if (type === 'new') return '🆕';
+                if (type === 'update') return '🔄';
+                return '🔧';
+            };
+            
+            grid.innerHTML = news.map(item => `
+                <div class="news-card">
+                    <img class="news-image" src="${item.imageUrl}" onerror="this.src='https://placehold.co/600x400/667eea/white?text=Novidade'">
+                    <div class="news-title-overlay">
+                        ${escapeHtml(item.title)}
+                    </div>
+                    <div class="news-info-footer">
+                        <div style="margin-bottom: 8px;">
+                            <span class="badge ${getTypeClass(item.type)}">${getTypeIcon(item.type)} ${item.type === 'new' ? 'Nova Funcionalidade' : item.type === 'update' ? 'Atualização' : 'Correção'}</span>
+                            <span style="font-size: 11px; color: #6b7280; margin-left: 8px;">📅 ${formatDate(item.date)}</span>
+                        </div>
+                        <p style="font-size: 13px; color: #4b5563; line-height: 1.4;">${escapeHtml(item.description)}</p>
+                        ${currentUser?.isMaster ? `
+                            <div class="news-actions">
+                                <button class="success" onclick="editNews(${item.id})" style="flex: 1;">✏️ Editar</button>
+                                <button class="danger" onclick="deleteNews(${item.id})" style="flex: 1;">🗑️ Remover</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderTemplates() {
+            const grid = document.getElementById('templatesGrid');
+            if (templates.length === 0) {
+                grid.innerHTML = '<div class="empty-state">📋 Nenhum template</div>';
+                return;
+            }
+            grid.innerHTML = templates.map(t => `
+                <div class="template-card">
+                    <img class="template-image" src="${t.imageUrl}">
+                    <div class="template-info">
+                        <h3>${escapeHtml(t.name)}</h3>
+                        <p>${escapeHtml(t.description)}</p>
+                        <button onclick="downloadImage('${t.imageUrl}', '${t.name}.jpg')">📥 Baixar</button>
+                        ${currentUser?.isAdmin ? `<button class="danger" onclick="deleteTemplate(${t.id})">🗑️ Excluir</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // ========== FUNÇÕES CRUD ==========
+        window.approveSkin = (id) => {
+            skins = skins.map(s => s.id === id ? { ...s, approved: true } : s);
+            saveData();
+            renderSkins();
+            showToast('✅ Skin aprovada!');
+        };
+        
+        window.deleteSkin = (id) => {
+            if (confirm('Excluir esta skin permanentemente?')) {
+                skins = skins.filter(s => s.id !== id);
+                saveData();
+                renderSkins();
+                showToast('🗑️ Skin excluída!');
+            }
+        };
+        
+        window.deleteTemplate = (id) => {
+            if (confirm('Excluir template?')) {
+                templates = templates.filter(t => t.id !== id);
+                saveData();
+                renderTemplates();
+                showToast('Template excluído');
+            }
+        };
+        
+        window.downloadImage = (url, filename) => {
+            fetch(url).then(r => r.blob()).then(blob => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = filename;
+                link.click();
+                showToast('📸 Download iniciado');
+            }).catch(() => showToast('Erro ao baixar'));
+        };
+        
+        window.makeAdmin = (username) => {
+            if (!currentUser?.isMaster) return;
+            const userIndex = users.findIndex(u => u.username === username);
+            if (userIndex !== -1) {
+                users[userIndex].isAdmin = true;
+                users[userIndex].isMaster = false;
+                saveData();
+                renderUsersManagement();
+                renderAdminsManagement();
+                renderAdminsProfiles();
+                showToast(`✅ ${username} agora é ADM!`);
+            }
+        };
+        
+        window.removeAdmin = (username) => {
+            if (!currentUser?.isAdmin) return;
+            if (username === currentUser.username) {
+                alert('❌ Você não pode remover a si mesmo como ADM!');
+                return;
+            }
+            const targetUser = users.find(u => u.username === username);
+            if (targetUser?.isMaster && !currentUser.isMaster) {
+                alert('❌ Apenas o ADM Mestre pode remover o ADM Mestre!');
+                return;
+            }
+            if (confirm(`Remover ${username} dos administradores?`)) {
+                const userIndex = users.findIndex(u => u.username === username);
+                if (userIndex !== -1) {
+                    users[userIndex].isAdmin = false;
+                    users[userIndex].isMaster = false;
+                    saveData();
+                    renderUsersManagement();
+                    renderAdminsManagement();
+                    renderAdminsProfiles();
+                    showToast(`✅ ${username} não é mais ADM`);
+                }
+            }
+        };
+        
+        window.deleteUser = (username) => {
+            if (!currentUser?.isMaster) return;
+            if (username === currentUser.username) {
+                alert('❌ Você não pode excluir sua própria conta!');
+                return;
+            }
+            if (confirm(`⚠️ Excluir permanentemente "${username}"?`)) {
+                users = users.filter(u => u.username !== username);
+                skins = skins.filter(s => s.author !== username);
+                chatMessages = chatMessages.filter(m => m.username !== username && !(m.isSystem && m.message.includes(username)));
+                saveData();
+                renderUsersManagement();
+                renderMembers();
+                renderAdminsProfiles();
+                renderSkins();
+                renderChatMessages();
+                showToast(`🗑️ Usuário ${username} excluído!`);
+            }
+        };
+        
+        window.editNews = (newsId) => {
+            if (!currentUser?.isMaster) return;
+            const newsItem = news.find(n => n.id === newsId);
+            if (!newsItem) return;
+            
+            window.editingNewsId = newsId;
+            document.getElementById('newsTitle').value = newsItem.title;
+            document.getElementById('newsDescription').value = newsItem.description;
+            document.getElementById('newsType').value = newsItem.type;
+            document.getElementById('newsImage').value = newsItem.imageUrl;
+            document.getElementById('addNewsBtn').textContent = '✏️ Atualizar Novidade';
+            document.getElementById('cancelEditNewsBtn').style.display = 'inline-block';
+        };
+        
+        window.deleteNews = (id) => {
+            if (!currentUser?.isMaster) return;
+            if (confirm('Remover esta novidade?')) {
+                news = news.filter(n => n.id !== id);
+                if (window.editingNewsId === id) cancelEditNews();
+                saveData();
+                renderNews();
+                showToast('📢 Novidade removida');
+            }
+        };
+        
+        function cancelEditNews() {
+            window.editingNewsId = null;
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsDescription').value = '';
+            document.getElementById('newsType').value = 'new';
+            document.getElementById('newsImage').value = '';
+            document.getElementById('addNewsBtn').textContent = '📢 Publicar Novidade';
+            document.getElementById('cancelEditNewsBtn').style.display = 'none';
+        }
+        
+        async function addOrUpdateNews() {
+            if (!currentUser?.isMaster) return alert('❌ Apenas o ADM Mestre pode adicionar novidades!');
+            
+            const title = document.getElementById('newsTitle').value.trim();
+            const description = document.getElementById('newsDescription').value.trim();
+            const type = document.getElementById('newsType').value;
+            const imageUrl = document.getElementById('newsImage').value.trim() || "https://placehold.co/600x400/667eea/white?text=Novidade";
+            
+            if (!title || !description) {
+                alert('❌ Preencha título e descrição!');
+                return;
+            }
+            
+            if (window.editingNewsId) {
+                const index = news.findIndex(n => n.id === window.editingNewsId);
+                if (index !== -1) {
+                    news[index] = { ...news[index], title, description, type, imageUrl };
+                    showToast('✏️ Novidade atualizada!');
+                }
+                cancelEditNews();
+            } else {
+                news.unshift({ id: Date.now(), title, description, type, imageUrl, date: new Date().toISOString() });
+                showToast('✅ Novidade publicada!');
+            }
+            
+            saveData();
+            renderNews();
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsDescription').value = '';
+            document.getElementById('newsImage').value = '';
+        }
+        
+        async function addSkin(data, imageFile) {
+            if (!currentUser) {
+                showToast('🔒 Faça login para enviar skins!');
+                openLoginModal();
+                return false;
+            }
+            if (isUserBanned(currentUser)) {
+                showToast('❌ Você está banido! Não pode enviar skins.');
+                return false;
+            }
+            
+            const codes = [];
+            if (data.code1?.trim()) codes.push({ code: data.code1.trim(), type: data.type1 || "Caminhão" });
+            if (data.code2?.trim()) codes.push({ code: data.code2.trim(), type: data.type2 || "Caminhão" });
+            if (data.code3?.trim()) codes.push({ code: data.code3.trim(), type: data.type3 || "Caminhão" });
+            
+            if (!data.name || codes.length === 0) {
+                alert('❌ Nome da skin e pelo menos um código são obrigatórios!');
+                return false;
+            }
+            
+            let imageUrl = "https://placehold.co/600x400/cccccc/white?text=Nova+Skin";
+            if (imageFile) imageUrl = await imageToBase64(imageFile);
+            
+            skins.unshift({
+                id: Date.now(), name: data.name, codes: codes, imageUrl: imageUrl,
+                approved: false, createdAt: new Date().toISOString(), author: currentUser.username,
+                social: { tiktok: currentUser.social?.tiktok || "", instagram: currentUser.social?.instagram || "", youtube: currentUser.social?.youtube || "" },
+                likes: [], likeCount: 0
+            });
+            
+            saveData();
+            renderSkins();
+            showToast('✅ Skin enviada! Aguardando aprovação.');
+            return true;
+        }
+        
+        async function addTemplate(data, imageFile) {
+            if (!currentUser?.isAdmin) return alert('⚠️ Apenas ADMs podem criar templates!');
+            let imgUrl = "https://placehold.co/600x400/8b5cf6/white?text=Template";
+            if (imageFile) imgUrl = await imageToBase64(imageFile);
+            templates.unshift({ id: Date.now(), name: data.name, description: data.description || "", imageUrl: imgUrl, createdAt: new Date().toISOString() });
+            saveData();
+            renderTemplates();
+            showToast('✅ Template criado!');
+            return true;
+        }
+        
+        async function addAdmin(name, password, bio, imageFile) {
+            if (!currentUser?.isMaster) return alert('❌ Apenas o ADM Mestre pode adicionar novos ADMs!');
+            if (users.find(u => u.username === name)) return alert('❌ Este nome já existe!');
+            
+            let avatar = "https://randomuser.me/api/portraits/lego/1.jpg";
+            if (imageFile) avatar = await imageToBase64(imageFile);
+            
+            users.push({ 
+                id: Date.now(), username: name, password: btoa(password), isAdmin: true, isMaster: false, avatar: avatar, 
+                bio: bio || "Administrador da plataforma", verified: false, createdAt: new Date().toISOString(), 
+                followers: [], following: [], banned: null, social: { tiktok: "", instagram: "", youtube: "" } 
+            });
+            saveData();
+            renderAdminsManagement();
+            renderAdminsProfiles();
+            renderUsersManagement();
+            showToast(`✅ ADM ${name} adicionado!`);
+        }
+        
+        function openEditMemberProfile(username) {
+            if (!currentUser?.isAdmin) return;
+            const user = users.find(u => u.username === username);
+            if (!user) return;
+            
+            document.getElementById('editMemberName').innerText = username;
+            document.getElementById('editMemberVerified').value = user.verified ? 'true' : 'false';
+            document.getElementById('editMemberBio').value = user.bio || '';
+            document.getElementById('editMemberTiktok').value = user.social?.tiktok || '';
+            document.getElementById('editMemberInstagram').value = user.social?.instagram || '';
+            document.getElementById('editMemberYoutube').value = user.social?.youtube || '';
+            document.getElementById('editMemberAvatar').value = user.avatar || '';
+            document.getElementById('editMemberProfileModal').style.display = 'flex';
+            window.editingMemberUsername = username;
+        }
+        
+        function saveMemberProfile() {
+            if (!currentUser?.isAdmin) return;
+            const username = window.editingMemberUsername;
+            const userIndex = users.findIndex(u => u.username === username);
+            if (userIndex === -1) return;
+            
+            users[userIndex].verified = document.getElementById('editMemberVerified').value === 'true';
+            users[userIndex].bio = document.getElementById('editMemberBio').value;
+            if (!users[userIndex].social) users[userIndex].social = {};
+            users[userIndex].social.tiktok = document.getElementById('editMemberTiktok').value;
+            users[userIndex].social.instagram = document.getElementById('editMemberInstagram').value;
+            users[userIndex].social.youtube = document.getElementById('editMemberYoutube').value;
+            if (document.getElementById('editMemberAvatar').value) {
+                users[userIndex].avatar = document.getElementById('editMemberAvatar').value;
+            }
+            
+            saveData();
+            document.getElementById('editMemberProfileModal').style.display = 'none';
+            renderMembers();
+            renderAdminsProfiles();
+            renderSkins();
+            showToast(`✅ Perfil de ${username} atualizado!`);
+        }
+        
+        // ========== AUTENTICAÇÃO ==========
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function openRegisterModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+        
+        function doLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.username === username && atob(u.password) === password);
+            if (user) {
+                if (isUserBanned(user)) {
+                    alert(`❌ Sua conta está banida! ${getBanStatusText(user)}`);
+                    return;
+                }
+                currentUser = user;
+                updateUI();
+                document.getElementById('loginModal').style.display = 'none';
+                showToast(`🎉 Bem-vindo, ${username}!`);
+                addOnlineUser(username);
+                renderNews();
+                renderMembers();
+                renderAdminsProfiles();
+                renderSkins();
+                renderUsersManagement();
+                renderChatMessages();
+            } else {
+                alert('❌ Usuário ou senha incorretos!');
+            }
+        }
+        
+        function doRegister() {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const tiktok = document.getElementById('regTiktok').value;
+            const instagram = document.getElementById('regInstagram').value;
+            const youtube = document.getElementById('regYoutube').value;
+            
+            if (!username || !password) {
+                alert('❌ Preencha nome de usuário e senha!');
+                return;
+            }
+            
+            if (users.find(u => u.username === username)) {
+                alert('❌ Este nome de usuário já existe!');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                username: username,
+                password: btoa(password),
+                isAdmin: false,
+                isMaster: false,
+                verified: false,
+                avatar: "https://randomuser.me/api/portraits/lego/1.jpg",
+                bio: "Novo membro da comunidade Skin Global Truck",
+                createdAt: new Date().toISOString(),
+                followers: [],
+                following: [],
+                banned: null,
+                social: { tiktok: tiktok, instagram: instagram, youtube: youtube }
+            };
+            
+            users.push(newUser);
+            saveData();
+            currentUser = newUser;
+            updateUI();
+            document.getElementById('registerModal').style.display = 'none';
+            showToast(`✅ Conta criada! Bem-vindo, ${username}!`);
+            addOnlineUser(username);
+            renderMembers();
+            renderAdminsProfiles();
+            renderUsersManagement();
+            renderChatMessages();
+        }
+        
+        function logout() {
+            if (currentUser) {
+                removeOnlineUser(currentUser.username);
+            }
+            currentUser = null;
+            updateUI();
+            showToast('👋 Logout realizado!');
+            renderNews();
+            renderMembers();
+            renderAdminsProfiles();
+            renderSkins();
+            renderUsersManagement();
+            renderChatMessages();
+        }
+        
+        function openEditUserProfile() {
+            if (!currentUser) return;
+            document.getElementById('editUserName').value = currentUser.username;
+            document.getElementById('editUserBio').value = currentUser.bio || '';
+            document.getElementById('editUserTiktok').value = currentUser.social?.tiktok || '';
+            document.getElementById('editUserInstagram').value = currentUser.social?.instagram || '';
+            document.getElementById('editUserYoutube').value = currentUser.social?.youtube || '';
+            document.getElementById('editUserPreview').innerHTML = '';
+            document.getElementById('editUserPreview').style.display = 'none';
+            document.getElementById('editUserProfileModal').style.display = 'flex';
+        }
+        
+        async function saveUserProfile() {
+            if (!currentUser) return;
+            
+            const newBio = document.getElementById('editUserBio').value;
+            const newTiktok = document.getElementById('editUserTiktok').value;
+            const newInstagram = document.getElementById('editUserInstagram').value;
+            const newYoutube = document.getElementById('editUserYoutube').value;
+            
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].bio = newBio;
+                if (!users[userIndex].social) users[userIndex].social = {};
+                users[userIndex].social.tiktok = newTiktok;
+                users[userIndex].social.instagram = newInstagram;
+                users[userIndex].social.youtube = newYoutube;
+                
+                if (window.editUserAvatarFile) {
+                    users[userIndex].avatar = await imageToBase64(window.editUserAvatarFile);
+                }
+                
+                saveData();
+                currentUser = users[userIndex];
+                updateUI();
+                showToast('✅ Perfil atualizado!');
+                document.getElementById('editUserProfileModal').style.display = 'none';
+                window.editUserAvatarFile = null;
+            }
+        }
+        
+        // ========== UI E EVENTOS ==========
+        function updateUI() {
+            const userSection = document.getElementById('userInfoSection');
+            const adminNavItem = document.getElementById('adminNavItem');
+            const adminTabs = document.getElementById('adminTabs');
+            const userTabs = document.getElementById('userTabs');
+            const templateForm = document.getElementById('templateForm');
+            const addAdminForm = document.getElementById('addAdminForm');
+            const addNewsForm = document.getElementById('addNewsForm');
+            const masterOnlyItem = document.getElementById('masterOnlyItem');
+            const usuariosPageBtn = document.getElementById('usuariosPageBtn');
+            
+            if (currentUser) {
+                userSection.innerHTML = `<div class="user-info" onclick="openProfileModal('${currentUser.username}')">
+                    <img class="user-avatar-small" src="${currentUser.avatar || 'https://randomuser.me/api/portraits/lego/1.jpg'}">
+                    <span>👤 ${escapeHtml(currentUser.username)}</span>
+                    <button id="logoutBtn" class="danger" style="padding: 4px 12px; margin-left: 8px;" onclick="event.stopPropagation(); logout()">Sair</button>
+                </div>`;
+                
+                if (currentUser.isAdmin) {
+                    adminNavItem.style.display = 'block';
+                    adminTabs.style.display = 'flex';
+                    userTabs.style.display = 'none';
+                    if (templateForm) templateForm.style.display = 'block';
+                    if (addAdminForm && currentUser.isMaster) addAdminForm.style.display = 'block';
+                    else if (addAdminForm) addAdminForm.style.display = 'none';
+                    if (addNewsForm && currentUser.isMaster) addNewsForm.style.display = 'block';
+                    else if (addNewsForm) addNewsForm.style.display = 'none';
+                    if (currentUser.isMaster) {
+                        masterOnlyItem.style.display = 'block';
+                        if (usuariosPageBtn) usuariosPageBtn.style.display = 'block';
+                    } else {
+                        masterOnlyItem.style.display = 'none';
+                        if (usuariosPageBtn) usuariosPageBtn.style.display = 'none';
+                    }
+                } else {
+                    adminNavItem.style.display = 'none';
+                    adminTabs.style.display = 'none';
+                    userTabs.style.display = 'flex';
+                    if (templateForm) templateForm.style.display = 'none';
+                    if (addAdminForm) addAdminForm.style.display = 'none';
+                    if (addNewsForm) addNewsForm.style.display = 'none';
+                    masterOnlyItem.style.display = 'none';
+                }
+            } else {
+                userSection.innerHTML = '<button id="loginBtnHeader" class="outline">🔒 Entrar</button>';
+                document.getElementById('loginBtnHeader')?.addEventListener('click', openLoginModal);
+                adminNavItem.style.display = 'none';
+                adminTabs.style.display = 'none';
+                userTabs.style.display = 'flex';
+                if (templateForm) templateForm.style.display = 'none';
+                if (addAdminForm) addAdminForm.style.display = 'none';
+                if (addNewsForm) addNewsForm.style.display = 'none';
+                masterOnlyItem.style.display = 'none';
+            }
+        }
+        
+        function switchPage(page) {
+            const pages = ['skinsPage', 'enviarSkinPage', 'templatesPage', 'membrosPage', 'adminsProfilesPage', 'novidadesPage', 'usuariosPage', 'adminsPage'];
+            pages.forEach(p => {
+                const el = document.getElementById(p);
+                if (el) el.style.display = p === page ? 'block' : 'none';
+            });
+            
+            const buttons = ['skinsPageBtn', 'enviarSkinPageBtn', 'templatesPageBtn', 'membrosPageBtn', 'adminsProfilesPageBtn', 'novidadesPageBtn', 'usuariosPageBtn', 'adminsPageBtn'];
+            buttons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    if (page === btnId.replace('PageBtn', 'Page')) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+            });
+            
+            if (page === 'skinsPage') renderSkins();
+            else if (page === 'templatesPage') renderTemplates();
+            else if (page === 'membrosPage') renderMembers();
+            else if (page === 'adminsProfilesPage') renderAdminsProfiles();
+            else if (page === 'novidadesPage') renderNews();
+            else if (page === 'usuariosPage') renderUsersManagement();
+            else if (page === 'adminsPage') renderAdminsManagement();
+            
+            const navButtons = document.getElementById('navButtons');
+            if (navButtons.classList.contains('open')) navButtons.classList.remove('open');
+        }
+        
+        function toggleMenu() {
+            const navButtons = document.getElementById('navButtons');
+            navButtons.classList.toggle('open');
+        }
+        
+        function setupImageUpload(areaId, inputId, previewId, onImageChange) {
+            const area = document.getElementById(areaId);
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            if (!area) return;
+            area.addEventListener('click', () => input.click());
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        preview.innerHTML = `<img src="${ev.target.result}">`;
+                        preview.style.display = 'block';
+                        if (onImageChange) onImageChange(file);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        let currentSkinImage = null;
+        let currentTemplateImage = null;
+        let currentAdminAvatar = null;
+        window.editUserAvatarFile = null;
+        
+        // Eventos
+        document.addEventListener('click', function(event) {
+            const navButtons = document.getElementById('navButtons');
+            const menuToggle = document.getElementById('menuToggle');
+            if (navButtons && menuToggle && !navButtons.contains(event.target) && !menuToggle.contains(event.target)) {
+                navButtons.classList.remove('open');
+            }
+        });
+        
+        document.getElementById('menuToggle').addEventListener('click', toggleMenu);
+        document.getElementById('skinsPageBtn').addEventListener('click', () => switchPage('skinsPage'));
+        document.getElementById('enviarSkinPageBtn').addEventListener('click', () => switchPage('enviarSkinPage'));
+        document.getElementById('templatesPageBtn').addEventListener('click', () => switchPage('templatesPage'));
+        document.getElementById('membrosPageBtn').addEventListener('click', () => switchPage('membrosPage'));
+        document.getElementById('adminsProfilesPageBtn').addEventListener('click', () => switchPage('adminsProfilesPage'));
+        document.getElementById('novidadesPageBtn').addEventListener('click', () => switchPage('novidadesPage'));
+        if (document.getElementById('usuariosPageBtn')) document.getElementById('usuariosPageBtn').addEventListener('click', () => switchPage('usuariosPage'));
+        document.getElementById('adminsPageBtn').addEventListener('click', () => switchPage('adminsPage'));
+        
+        document.getElementById('searchSkinInput').addEventListener('input', () => renderSkins());
+        document.getElementById('searchMembroInput').addEventListener('input', () => renderMembers());
+        if (document.getElementById('searchUsuarioInput')) document.getElementById('searchUsuarioInput').addEventListener('input', () => renderUsersManagement());
+        
+        document.getElementById('submitSkinBtn').addEventListener('click', async () => {
+            const name = document.getElementById('skinName').value.trim();
+            if (!name) { alert('❌ Digite o nome da skin!'); return; }
+            await addSkin({
+                name: name,
+                code1: document.getElementById('skinCode1').value,
+                type1: document.getElementById('codeType1').value,
+                code2: document.getElementById('skinCode2').value,
+                type2: document.getElementById('codeType2').value,
+                code3: document.getElementById('skinCode3').value,
+                type3: document.getElementById('codeType3').value
+            }, currentSkinImage);
+            
+            document.getElementById('skinName').value = '';
+            document.getElementById('skinCode1').value = '';
+            document.getElementById('skinCode2').value = '';
+            document.getElementById('skinCode3').value = '';
+            document.getElementById('skinImageUpload').value = '';
+            document.getElementById('skinImagePreview').innerHTML = '';
+            document.getElementById('skinImagePreview').style.display = 'none';
+            currentSkinImage = null;
+            switchPage('skinsPage');
+        });
+        
+        document.getElementById('submitTemplateBtn').addEventListener('click', async () => {
+            if (!currentUser?.isAdmin) return alert('⚠️ Apenas ADMs podem criar templates!');
+            await addTemplate({
+                name: document.getElementById('templateName').value,
+                description: document.getElementById('templateDescription').value
+            }, currentTemplateImage);
+            document.getElementById('templateName').value = '';
+            document.getElementById('templateDescription').value = '';
+            currentTemplateImage = null;
+            switchPage('templatesPage');
+        });
+        
+        document.getElementById('addAdminBtn').addEventListener('click', async () => {
+            await addAdmin(
+                document.getElementById('newAdminName').value,
+                document.getElementById('newAdminPassword').value,
+                document.getElementById('newAdminBio').value,
+                currentAdminAvatar
+            );
+            document.getElementById('newAdminName').value = '';
+            document.getElementById('newAdminPassword').value = '';
+            document.getElementById('newAdminBio').value = '';
+            document.getElementById('adminAvatarUpload').value = '';
+            document.getElementById('adminAvatarPreview').innerHTML = '';
+            document.getElementById('adminAvatarPreview').style.display = 'none';
+            switchPage('adminsPage');
+        });
+        
+        document.getElementById('addNewsBtn').addEventListener('click', addOrUpdateNews);
+        document.getElementById('cancelEditNewsBtn').addEventListener('click', cancelEditNews);
+        document.getElementById('confirmBanBtn').addEventListener('click', confirmBan);
+        document.getElementById('closeBanModalBtn').addEventListener('click', () => document.getElementById('banModal').style.display = 'none');
+        document.getElementById('saveMemberProfileBtn').addEventListener('click', saveMemberProfile);
+        document.getElementById('closeMemberEditModalBtn').addEventListener('click', () => document.getElementById('editMemberProfileModal').style.display = 'none');
+        
+        // Chat
+        document.getElementById('sendChatBtn').addEventListener('click', sendChatMessage);
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+        
+        let chatMinimized = false;
+        document.getElementById('chatHeader').addEventListener('click', () => {
+            chatMinimized = !chatMinimized;
+            const container = document.getElementById('chatContainer');
+            if (chatMinimized) {
+                container.classList.add('minimized');
+                document.getElementById('minimizeChatBtn').textContent = '+';
+            } else {
+                container.classList.remove('minimized');
+                document.getElementById('minimizeChatBtn').textContent = '−';
+                renderChatMessages();
+            }
+        });
+        
+        document.getElementById('minimizeChatBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            chatMinimized = !chatMinimized;
+            const container = document.getElementById('chatContainer');
+            if (chatMinimized) {
+                container.classList.add('minimized');
+                document.getElementById('minimizeChatBtn').textContent = '+';
+            } else {
+                container.classList.remove('minimized');
+                document.getElementById('minimizeChatBtn').textContent = '−';
+                renderChatMessages();
+            }
+        });
+        
+        // Modais
+        document.getElementById('doLoginBtn').addEventListener('click', doLogin);
+        document.getElementById('goToRegisterBtn').addEventListener('click', openRegisterModal);
+        document.getElementById('closeLoginModalBtn').addEventListener('click', () => document.getElementById('loginModal').style.display = 'none');
+        document.getElementById('doRegisterBtn').addEventListener('click', doRegister);
+        document.getElementById('backToLoginBtn').addEventListener('click', () => {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'flex';
+        });
+        document.getElementById('closeRegisterModalBtn').addEventListener('click', () => document.getElementById('registerModal').style.display = 'none');
+        document.getElementById('saveUserProfileBtn').addEventListener('click', saveUserProfile);
+        document.getElementById('closeUserEditModalBtn').addEventListener('click', () => document.getElementById('editUserProfileModal').style.display = 'none');
+        document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('codesModal').style.display = 'none');
+        document.getElementById('closeProfileModalBtn').addEventListener('click', () => document.getElementById('profileModal').style.display = 'none');
+        document.getElementById('closeFollowersModalBtn').addEventListener('click', () => document.getElementById('followersModal').style.display = 'none');
+        
+        window.onclick = (e) => {
+            const modals = ['codesModal', 'profileModal', 'followersModal', 'editUserProfileModal', 'loginModal', 'registerModal', 'banModal', 'editMemberProfileModal'];
+            modals.forEach(modal => {
+                if (e.target === document.getElementById(modal)) document.getElementById(modal).style.display = 'none';
+            });
+        };
+        
+        document.querySelectorAll('#adminTabs .tab, #userTabs .tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('#adminTabs .tab, #userTabs .tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderSkins();
+            });
+        });
+        
+        setupImageUpload('skinUploadArea', 'skinImageUpload', 'skinImagePreview', (f) => currentSkinImage = f);
+        setupImageUpload('templateUploadArea', 'templateImageUpload', 'templateImagePreview', (f) => currentTemplateImage = f);
+        setupImageUpload('adminAvatarUploadArea', 'adminAvatarUpload', 'adminAvatarPreview', (f) => currentAdminAvatar = f);
+        setupImageUpload('editUserAvatarArea', 'editUserAvatar', 'editUserPreview', (f) => window.editUserAvatarFile = f);
+        
+        window.followUser = followUser;
+        window.openProfileModal = openProfileModal;
+        window.likeSkin = likeSkin;
+        window.showFollowersList = showFollowersList;
+        window.openBanModal = openBanModal;
+        window.unbanUser = unbanUser;
+        window.openEditMemberProfile = openEditMemberProfile;
+        window.copyToClipboard = copyToClipboard;
+        
+        // Inicialização
+        updateUI();
+        renderNews();
+        renderSkins();
+        renderMembers();
+        renderAdminsProfiles();
+        renderUsersManagement();
+        renderChatMessages();
+        
+        // Simular usuário online (para teste)
+        if (users.length > 0 && !currentUser) {
+            // Não adicionar usuários offline automaticamente
+        }
+    </script>
+</body>
+</html>
